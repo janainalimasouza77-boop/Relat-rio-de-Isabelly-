@@ -1,0 +1,843 @@
+
+
+/* ==================================================
+
+   1. CONFIGURAÇÕES GERAIS
+
+   ================================================== */
+
+/* 
+
+   O seletor universal aplica essas configurações
+
+   a todos os elementos da página.
+
+*/
+
+* {
+
+    margin: 0; /* Remove margens padrões */
+
+    padding: 0; /* Remove espaçamentos internos padrões */
+
+    box-sizing: border-box; /* Facilita o cálculo dos tamanhos */
+
+    scroll-behavior: smooth; /* Navegação com rolagem suave */
+
+}
+
+/*
+
+   Variáveis CSS armazenam as cores principais do site.
+
+   Assim, podemos reutilizar as cores sem repetir os códigos.
+
+*/
+
+:root {
+
+    --lilas: #9A8BC8;
+
+    --grafite: #1E1E2E;
+
+    --branco-gelo: #F8F9FC;
+
+    --branco: #FFFFFF;
+
+    --texto: #555568;
+
+    --lilas-claro: #EAE5F5;
+
+}
+
+/* Configurações do corpo da página */
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: var(--branco-gelo);
+
+    color: var(--grafite);
+
+    line-height: 1.7; /* Melhora a leitura dos textos */
+
+}
+
+/* ==================================================
+
+   2. CABEÇALHO E MENU
+
+   ================================================== */
+
+/* 
+
+   O cabeçalho utiliza Flexbox para organizar
+
+   o logotipo e o menu na mesma linha.
+
+*/
+
+.cabecalho {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 8%;
+
+    background-color: var(--branco);
+
+    /* Mantém o cabeçalho visível durante a rolagem */
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    /* Sombra discreta para separar do conteúdo */
+
+    box-shadow: 0 3px 15px rgba(30, 30, 46, 0.05);
+
+}
+
+/* Estilização do logotipo */
+
+.logo {
+
+    text-decoration: none;
+
+    color: var(--grafite);
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+}
+
+/* Destaque lilás no ponto do logotipo */
+
+.logo span {
+
+    color: var(--lilas);
+
+}
+
+/* Organização dos links do menu */
+
+.menu {
+
+    display: flex;
+
+    gap: 28px;
+
+}
+
+/* Estilização dos links */
+
+.menu a {
+
+    text-decoration: none;
+
+    color: var(--grafite);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+/* Efeito ao passar o mouse sobre os links */
+
+.menu a:hover {
+
+    color: var(--lilas);
+
+}
+
+/* ==================================================
+
+   3. SEÇÃO INICIAL
+
+   ================================================== */
+
+/*
+
+   A seção inicial utiliza Flexbox para posicionar
+
+   o texto de um lado e a foto do outro.
+
+*/
+
+.inicio {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 50px;
+
+    padding: 90px 8%;
+
+    min-height: 85vh;
+
+}
+
+/* Define o espaço ocupado pelo texto */
+
+.texto-inicio {
+
+    max-width: 600px;
+
+}
+
+/* Texto pequeno de destaque */
+
+.destaque {
+
+    color: var(--lilas);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+
+}
+
+/* Título principal */
+
+.texto-inicio h1 {
+
+    font-size: 42px;
+
+    line-height: 1.3;
+
+    margin-bottom: 15px;
+
+}
+
+/* Destaca o nome com a cor lilás */
+
+.texto-inicio h1 span {
+
+    color: var(--lilas);
+
+}
+
+/* Subtítulo */
+
+.texto-inicio h2 {
+
+    font-size: 21px;
+
+    font-weight: normal;
+
+    margin-bottom: 20px;
+
+}
+
+/* Texto descritivo */
+
+.descricao-inicio {
+
+    color: var(--texto);
+
+    margin-bottom: 30px;
+
+}
+
+/* Botão de navegação */
+
+.botao {
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    background-color: var(--lilas);
+
+    color: var(--branco);
+
+    padding: 12px 25px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+/* Efeito de interação no botão */
+
+.botao:hover {
+
+    background-color: var(--grafite);
+
+    transform: translateY(-3px);
+
+}
+
+/* Organização da imagem */
+
+.imagem-inicio {
+
+    width: 340px;
+
+    height: 420px;
+
+    /* Impede que a imagem diminua demais */
+
+    flex-shrink: 0;
+
+}
+
+/* Estilização da foto */
+
+.imagem-inicio img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover; /* Ajusta a foto sem distorcer */
+
+    object-position: center;
+
+    border-radius: 20px;
+
+    /* Borda lilás discreta */
+
+    border: 5px solid var(--lilas-claro);
+
+    /* Sombra para dar profundidade */
+
+    box-shadow: 0 15px 35px rgba(30, 30, 46, 0.12);
+
+}
+
+/* ==================================================
+
+   4. CONFIGURAÇÕES DAS SEÇÕES
+
+   ================================================== */
+
+/* Espaçamento padrão das seções */
+
+.sobre,
+
+.projeto,
+
+.formacao {
+
+    padding: 80px 8%;
+
+}
+
+/* Títulos centralizados */
+
+.titulo-secao {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+/* Títulos das seções */
+
+.titulo-secao h2 {
+
+    font-size: 32px;
+
+}
+
+/* Destaque lilás dos títulos */
+
+.titulo-secao h2 span {
+
+    color: var(--lilas);
+
+}
+
+/* ==================================================
+
+   5. SOBRE MIM
+
+   ================================================== */
+
+/* Cartão da seção sobre */
+
+.texto-sobre {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    background-color: var(--branco);
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    /* Linha decorativa na lateral */
+
+    border-left: 5px solid var(--lilas);
+
+    box-shadow: 0 8px 25px rgba(30, 30, 46, 0.04);
+
+}
+
+/* Texto da biografia */
+
+.texto-sobre p {
+
+    color: var(--texto);
+
+    text-align: justify;
+
+}
+
+/* ==================================================
+
+   6. PROJETO PRÁTICO
+
+   ================================================== */
+
+/* Cartão principal do projeto */
+
+.cartao-projeto {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    background-color: var(--branco);
+
+    padding: 40px;
+
+    border-radius: 18px;
+
+    /* Sombra suave */
+
+    box-shadow: 0 10px 30px rgba(30, 30, 46, 0.06);
+
+}
+
+/* Símbolo decorativo do projeto */
+
+.icone-projeto {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 65px;
+
+    height: 65px;
+
+    background-color: var(--lilas-claro);
+
+    color: var(--lilas);
+
+    border-radius: 15px;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+}
+
+/* Título do projeto */
+
+.cartao-projeto h3 {
+
+    font-size: 26px;
+
+    margin-bottom: 5px;
+
+}
+
+/* Subtítulo */
+
+.subtitulo-projeto {
+
+    color: var(--lilas);
+
+    margin-bottom: 20px;
+
+}
+
+/* Textos do projeto */
+
+.cartao-projeto p {
+
+    color: var(--texto);
+
+}
+
+/* Separação entre os detalhes */
+
+.detalhes-projeto {
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    /* Linha que separa os conteúdos */
+
+    border-top: 1px solid var(--lilas-claro);
+
+}
+
+/* Títulos dos detalhes */
+
+.detalhes-projeto h4 {
+
+    font-size: 18px;
+
+    margin-bottom: 12px;
+
+    color: var(--grafite);
+
+}
+
+/* Organização das etapas */
+
+.detalhes-projeto ol {
+
+    padding-left: 25px;
+
+    color: var(--texto);
+
+}
+
+/* Espaçamento entre as etapas */
+
+.detalhes-projeto li {
+
+    margin-bottom: 8px;
+
+}
+
+/* Organização das tecnologias */
+
+.tecnologias {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 15px;
+
+}
+
+/* Estilização dos pequenos cartões de tecnologia */
+
+.tecnologias span {
+
+    background-color: var(--lilas-claro);
+
+    color: var(--grafite);
+
+    padding: 8px 18px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+}
+
+/* ==================================================
+
+   7. FORMAÇÃO ACADÊMICA
+
+   ================================================== */
+
+/* Cartão de formação */
+
+.cartao-formacao {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 25px;
+
+    background-color: var(--branco);
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(30, 30, 46, 0.05);
+
+}
+
+/* Símbolo da formação */
+
+.icone-formacao {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 55px;
+
+    height: 55px;
+
+    background-color: var(--lilas-claro);
+
+    color: var(--lilas);
+
+    border-radius: 12px;
+
+    font-size: 25px;
+
+}
+
+/* Título da formação */
+
+.texto-formacao h3 {
+
+    margin-bottom: 8px;
+
+}
+
+/* Nome da escola */
+
+.escola {
+
+    color: var(--lilas);
+
+    font-weight: bold;
+
+}
+
+/* Ano escolar */
+
+.ano {
+
+    color: var(--texto);
+
+    font-size: 14px;
+
+    margin-bottom: 12px;
+
+}
+
+/* ==================================================
+
+   8. RODAPÉ
+
+   ================================================== */
+
+/* Organização e estilização do rodapé */
+
+.rodape {
+
+    background-color: var(--grafite);
+
+    color: var(--branco);
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+}
+
+/* Espaçamento dos textos do rodapé */
+
+.rodape p {
+
+    margin-bottom: 5px;
+
+}
+
+/* Texto discreto da assinatura */
+
+.assinatura {
+
+    color: var(--lilas);
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+}
+
+/* ==================================================
+
+   9. RESPONSIVIDADE
+
+   ================================================== */
+
+/*
+
+   Media Query permite adaptar o site para telas menores,
+
+   como celulares e tablets.
+
+*/
+
+@media (max-width: 768px) {
+
+    /* Ajusta o cabeçalho para telas menores */
+
+    .cabecalho {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 20px;
+
+    }
+
+    /* Permite que o menu se adapte ao espaço */
+
+    .menu {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 18px;
+
+    }
+
+    /* Organiza a apresentação em coluna */
+
+    .inicio {
+
+        flex-direction: column-reverse;
+
+        text-align: center;
+
+        padding: 60px 7%;
+
+        min-height: auto;
+
+    }
+
+    /* Ajusta o tamanho do título */
+
+    .texto-inicio h1 {
+
+        font-size: 32px;
+
+    }
+
+    /* Ajusta a foto para o celular */
+
+    .imagem-inicio {
+
+        width: 270px;
+
+        height: 340px;
+
+    }
+
+    /* Ajusta o espaçamento das seções */
+
+    .sobre,
+
+    .projeto,
+
+    .formacao {
+
+        padding: 60px 7%;
+
+    }
+
+    /* Reduz o tamanho dos títulos */
+
+    .titulo-secao h2 {
+
+        font-size: 27px;
+
+    }
+
+    /* Reduz o espaço interno dos cartões */
+
+    .cartao-projeto,
+
+    .texto-sobre,
+
+    .cartao-formacao {
+
+        padding: 25px;
+
+    }
+
+    /* Ajusta a formação para telas estreitas */
+
+    .cartao-formacao {
+
+        flex-direction: column;
+
+    }
+
+}
+
+/* ==================================================
+
+   10. AJUSTES PARA CELULARES MUITO PEQUENOS
+
+   ================================================== */
+
+@media (max-width: 400px) {
+
+    /* Reduz os títulos para evitar quebra excessiva */
+
+    .texto-inicio h1 {
+
+        font-size: 28px;
+
+    }
+
+    /* Reduz os espaços do menu */
+
+    .menu {
+
+        gap: 12px;
+
+    }
+
+    /* Ajusta os cartões */
+
+    .cartao-projeto,
+
+    .texto-sobre,
+
+    .cartao-formacao {
+
+        padding: 20px;
+
+    }
+
+}
